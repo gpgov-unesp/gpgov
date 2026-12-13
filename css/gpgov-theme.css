@@ -1000,3 +1000,16 @@ body {
 .foto-dialog-btn.fechar { top: -14px; right: -14px; }
 .foto-dialog-btn.ant { left: 10px; top: 42%; }
 .foto-dialog-btn.prox { right: 10px; top: 42%; }
+
+/* Botão "Falar com o grupo": fundo branco e borda firme, para não sumir sobre o croqui */
+.hero .btn-outline {
+  background-color: #fff;
+  color: var(--gpgov-ink);
+  border: 1.5px solid rgba(27, 67, 83, 0.55);
+  box-shadow: 0 4px 14px rgba(27, 67, 83, 0.10);
+}
+.hero .btn-outline:hover {
+  border-color: var(--gpgov-ink);
+  background-color: var(--gpgov-ink);
+  color: #fff;
+}
