@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Página não encontrada · GPGOV</title>
+  <script>
+    // Esta página pode abrir em qualquer endereço quebrado; aponta os arquivos para a raiz do site
+    // (no domínio próprio usa a raiz; no endereço do GitHub, usuario.github.io/NOME-DO-REPOSITORIO/, usa a pasta do repositório).
+    document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">');
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-gpgov.svg" />
+  <link rel="stylesheet" href="css/gpgov-theme.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-link" aria-label="GPGOV, ir para a página inicial">
+        <img src="assets/icone-predio-gpgov.png" alt="" class="brand-logo" width="71" height="48" />
+        <span class="brand-mark">GPGOV</span>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">Gestão, Políticas Públicas e Governança no Setor Público</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero erro-404">
+      <img class="hero-desenho" src="assets/croqui-gpgov.jpg" alt="" aria-hidden="true" />
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Erro 404</span>
+          <h1>Esta página <em>não foi encontrada</em>.</h1>
+          <p>
+            O endereço pode ter mudado ou ter sido digitado com algum erro. Volte à página inicial para conhecer o grupo, nossas linhas de pesquisa, a equipe e os projetos de extensão.
+          </p>
+          <div class="hero-actions">
+            <a href="./" class="btn btn-primary btn-com-seta">Ir para a página inicial<span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="./#contato" class="btn btn-outline">Falar com o grupo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
