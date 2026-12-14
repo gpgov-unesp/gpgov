@@ -1013,3 +1013,43 @@ body {
   background-color: var(--gpgov-ink);
   color: #fff;
 }
+
+/* ==========================================================================
+   VÍDEOS E PALESTRAS (cards levam ao trecho exato no YouTube)
+   ========================================================================== */
+.video-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.video-card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--gpgov-surface);
+  border: 1px solid var(--gpgov-border);
+  border-top: 3px solid var(--gpgov-accent-terracotta);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: var(--gpgov-shadow-sm);
+  color: inherit; text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.video-card:hover { transform: translateY(-3px); box-shadow: var(--gpgov-shadow-md); }
+.video-card:focus-visible { outline: 3px solid var(--gpgov-primary); outline-offset: 3px; }
+.video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--gpgov-ink); overflow: hidden; }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.video-card:hover .video-thumb img { transform: scale(1.03); }
+.video-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center; padding-left: 3px;
+  background: rgba(255, 255, 255, 0.94); color: var(--gpgov-accent-terracotta);
+  box-shadow: 0 6px 20px rgba(12, 30, 38, 0.35);
+}
+.video-inicio {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(12, 30, 38, 0.85); color: #fff;
+  font-family: var(--font-accent); font-size: 0.74rem; letter-spacing: 0.02em;
+}
+.video-corpo { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px 22px; flex: 1; }
+.video-meta { font-family: var(--font-accent); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--gpgov-accent-terracotta); }
+.video-titulo { font-family: var(--font-heading); font-size: 1.12rem; line-height: 1.3; font-weight: 600; color: var(--gpgov-ink); margin-top: 2px; }
+.video-quem { font-size: 0.92rem; font-weight: 500; color: var(--gpgov-primary-dark); margin-top: 4px; }
+.video-onde { font-size: 0.86rem; line-height: 1.5; color: var(--gpgov-ink-muted); }
+.video-link { margin-top: auto; padding-top: 14px; font-size: 0.86rem; font-weight: 600; color: var(--gpgov-ink); }
+.video-link::after { content: " →"; }
