@@ -1053,3 +1053,9 @@ body {
 .video-onde { font-size: 0.86rem; line-height: 1.5; color: var(--gpgov-ink-muted); }
 .video-link { margin-top: auto; padding-top: 14px; font-size: 0.86rem; font-weight: 600; color: var(--gpgov-ink); }
 .video-link::after { content: " →"; }
+
+/* Telas largas: o croqui acompanha a coluna do texto em vez de colar na borda
+   da janela (mesma distância que tem numa tela de 1440 px). Só a posição muda. */
+@media (min-width: 861px) {
+  .hero-desenho, .hero-traco { right: max(-4%, calc((100% - var(--container-max)) / 2 - 200px)); }
+}
