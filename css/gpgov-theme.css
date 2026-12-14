@@ -1170,3 +1170,7 @@ body {
 @media (min-width: 1121px) {
   .nav-links a { padding-left: 11px; padding-right: 11px; }
 }
+
+/* Link dentro de texto corrido (ex.: Departamento em Quem somos) */
+.link-texto { color: inherit; text-decoration: underline; text-decoration-color: var(--gpgov-accent-terracotta); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color .2s ease; }
+.link-texto:hover { color: var(--gpgov-accent-terracotta); }
