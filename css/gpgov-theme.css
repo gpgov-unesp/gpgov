@@ -1149,3 +1149,24 @@ body {
 .pub-mais::after { content: " ↓"; }
 .pub-mais:hover { background: var(--gpgov-ink); border-color: var(--gpgov-ink); color: #fff; }
 .pub-mais[hidden] { display: none; }
+
+/* ===== NA IMPRENSA (recortes de jornal) ===== */
+.imprensa-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.imprensa-lista > li { display: flex; }
+.imprensa-item { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 28px 24px; background: #fff; border-top: 4px solid var(--gpgov-ink); box-shadow: inset 0 3px 0 #fff, inset 0 4px 0 var(--gpgov-ink), 0 1px 0 rgba(26, 38, 52, 0.08), 0 8px 22px rgba(26, 38, 52, 0.06); border-radius: 2px; text-decoration: none; color: inherit; transition: box-shadow .2s ease, transform .2s ease; }
+.imprensa-item:hover { transform: translateY(-2px); box-shadow: inset 0 3px 0 #fff, inset 0 4px 0 var(--gpgov-ink), 0 14px 30px rgba(26, 38, 52, 0.12); }
+.imprensa-veiculo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 8px 0 10px; border-bottom: 1px solid rgba(26, 38, 52, 0.18); font-family: var(--font-accent); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gpgov-ink); }
+.imprensa-data { font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: var(--gpgov-ink-muted); }
+.imprensa-corpo { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.imprensa-titulo { font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.3; font-weight: 700; color: var(--gpgov-ink); }
+.imprensa-sobre { font-size: 0.94rem; line-height: 1.6; color: var(--gpgov-ink-muted); }
+.imprensa-link { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gpgov-accent-terracotta); }
+.imprensa-link::after { content: " →"; }
+@media (max-width: 700px) {
+  .imprensa-lista { grid-template-columns: 1fr; }
+  .imprensa-item { padding: 18px 20px 20px; }
+}
+/* Com o item Imprensa o menu ficou mais longo: botões um pouco mais justos para o nome do grupo continuar no topo */
+@media (min-width: 1121px) {
+  .nav-links a { padding-left: 11px; padding-right: 11px; }
+}
