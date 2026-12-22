@@ -1174,3 +1174,8 @@ body {
 /* Link dentro de texto corrido (ex.: Departamento em Quem somos) */
 .link-texto { color: inherit; text-decoration: underline; text-decoration-color: var(--gpgov-accent-terracotta); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color .2s ease; }
 .link-texto:hover { color: var(--gpgov-accent-terracotta); }
+
+/* Selo do grupo no rodapé */
+.footer-selo { display: block; width: 160px; height: auto; margin-bottom: 18px; }
+/* Ao tocar em "Contato" no celular, o selo não fica escondido atrás do menu */
+.site-footer { scroll-margin-top: 48px; }
