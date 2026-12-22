@@ -1212,11 +1212,11 @@ body {
 .contato-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
 .contato-copiar { font: 600 0.82rem var(--font-body); color: var(--gpgov-ink); background: transparent; border: 1px solid rgba(27, 67, 83, 0.35); border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: background .2s ease; }
 .contato-copiar:hover { background: #fff; }
-.contato-email { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; color: var(--gpgov-ink); text-decoration: none; }
+.contato-email { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: #A64F20; text-decoration: none; } /* terracota um pouco mais escura, para ler bem no azul-claro */
+.contato-faixa h2 span { color: var(--gpgov-primary-dark); }
 .contato-email:hover { text-decoration: underline; }
 .contato-publicos { list-style: none; }
-.contato-publicos { display: grid; gap: 14px; }
-.contato-publicos li { padding: 16px 24px 18px; background: #fff; border: 1px solid var(--gpgov-border); border-radius: 2px; box-shadow: var(--gpgov-shadow-sm); }
+.contato-publicos li { padding: 20px 0; }
 /* uma cor da paleta para cada público */
 .contato-publicos li { border-top: 3px solid; }
 .contato-publicos li:nth-child(1) { border-top-color: var(--gpgov-accent-terracotta); }
