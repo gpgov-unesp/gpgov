@@ -837,9 +837,7 @@ body {
   display: flex;
   align-items: center;
   gap: 32px;
-  margin-top: 40px;
   padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .footer-logos a { display: flex; align-items: center; text-decoration: none; opacity: 0.92; transition: opacity 0.2s ease; }
 .footer-logos a:hover { opacity: 1; }
@@ -1175,7 +1173,54 @@ body {
 .link-texto { color: inherit; text-decoration: underline; text-decoration-color: var(--gpgov-accent-terracotta); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color .2s ease; }
 .link-texto:hover { color: var(--gpgov-accent-terracotta); }
 
-/* Selo do grupo no rodapé */
-.footer-selo { display: block; width: 160px; height: auto; margin-bottom: 18px; }
-/* Ao tocar em "Contato" no celular, o selo não fica escondido atrás do menu */
-.site-footer { scroll-margin-top: 48px; }
+/* RODAPÉ: selo e nome lado a lado; embaixo, uma faixa única com logos e créditos */
+.site-footer { margin-top: 0; padding-bottom: 32px; }
+.site-footer .footer-grid { grid-template-columns: minmax(0, 1fr) auto auto; gap: 56px; align-items: center; }
+.footer-id { display: flex; align-items: center; gap: 26px; }
+.footer-selo { display: block; flex: none; width: 168px; height: auto; }
+.footer-id .footer-desc { font-family: var(--font-heading); font-size: 1.12rem; font-weight: 500; line-height: 1.45; color: #FBFBFA; max-width: 250px; margin: 0; text-wrap: balance; }
+.site-footer .footer-col { align-self: start; padding-top: 10px; }
+.footer-faixa { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; padding-top: 28px; }
+.footer-faixa .footer-logos { padding-top: 0; }
+.footer-faixa .footer-bottom { flex-direction: column; gap: 4px; padding-top: 0; text-align: right; }
+/* espaço para o botão "voltar ao topo" não cobrir os créditos */
+@media (max-width: 1300px) { .footer-faixa .footer-bottom { padding-right: 60px; } }
+@media (max-width: 1080px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+  .footer-id { grid-column: 1 / -1; }
+  .footer-id .footer-desc { max-width: 340px; }
+}
+@media (max-width: 700px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-id { gap: 18px; }
+  .footer-selo { width: 124px; }
+  .footer-id .footer-desc { font-size: 0.98rem; }
+  .site-footer .footer-col { padding-top: 0; }
+  .footer-faixa { flex-direction: column; align-items: flex-start; }
+  .footer-faixa .footer-bottom { text-align: left; padding-right: 60px; }
+}
+.site-footer .footer-col address { margin-top: 0; line-height: 1.7; }
+.footer-col .footer-mapa { display: inline-block; margin-top: 10px; text-decoration: underline; text-decoration-color: var(--gpgov-secondary); text-underline-offset: 4px; }
+
+/* CONTATO: faixa própria antes do rodapé */
+.contato-faixa { background: #E9F1F6; padding: 72px 0; scroll-margin-top: 60px; }
+.contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.contato-faixa h2 { font-family: var(--font-heading); font-size: 2.2rem; line-height: 1.2; color: var(--gpgov-ink); margin-bottom: 12px; }
+.contato-faixa p { color: var(--gpgov-ink-muted); font-size: 1.02rem; max-width: 440px; margin-bottom: 26px; }
+.contato-btn { background: var(--gpgov-ink); color: #fff; border: 1px solid var(--gpgov-ink); }
+.contato-btn:hover { background: var(--gpgov-primary-dark); border-color: var(--gpgov-primary-dark); }
+.contato-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.contato-copiar { font: 600 0.82rem var(--font-body); color: var(--gpgov-ink); background: transparent; border: 1px solid rgba(27, 67, 83, 0.35); border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: background .2s ease; }
+.contato-copiar:hover { background: #fff; }
+.contato-email { font-size: 0.94rem; color: var(--gpgov-ink); text-decoration: none; }
+.contato-email:hover { text-decoration: underline; }
+.contato-publicos { list-style: none; }
+.contato-publicos li { padding: 20px 0; border-top: 1px solid rgba(27, 67, 83, 0.18); }
+.contato-publicos li:last-child { border-bottom: 1px solid rgba(27, 67, 83, 0.18); }
+.contato-publicos strong { display: block; font-family: var(--font-heading); font-size: 1.12rem; color: var(--gpgov-ink); }
+.contato-publicos span { color: var(--gpgov-ink-muted); font-size: 0.96rem; }
+@media (max-width: 860px) {
+  .contato-faixa { padding: 52px 0; }
+  .contato-grid { grid-template-columns: 1fr; gap: 36px; }
+  .contato-faixa h2 { font-size: 1.8rem; }
+}

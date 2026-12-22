@@ -704,39 +704,57 @@
         </ul>
       </div>
     </section>
+
+    <!-- Contato -->
+    <section class="contato-faixa" id="contato">
+      <div class="container contato-grid">
+        <div>
+          <span class="eyebrow">Contato</span>
+          <h2>Fale com o grupo</h2>
+          <p>Escreva para conhecer as pesquisas, propor uma parceria ou participar das atividades.</p>
+          <a class="btn contato-btn" href="mailto:raphael.torrezan@unesp.br?subject=Contato%20pelo%20site%20do%20GPGOV">Escrever para o grupo</a>
+          <div class="contato-linha">
+            <a class="contato-email" href="mailto:raphael.torrezan@unesp.br?subject=Contato%20pelo%20site%20do%20GPGOV">raphael.torrezan@unesp.br</a>
+            <button type="button" class="contato-copiar" aria-live="polite">Copiar e-mail</button>
+          </div>
+        </div>
+        <ul class="contato-publicos">
+          <li><strong>Gestores e organizações</strong><span>Parcerias, projetos e atividades de extensão</span></li>
+          <li><strong>Estudantes</strong><span>Orientação e participação nas pesquisas</span></li>
+          <li><strong>Imprensa</strong><span>Entrevistas e informações sobre os estudos</span></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <!-- Rodapé / Contato -->
-  <footer class="site-footer" id="contato">
+  <!-- Rodapé -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
+        <div class="footer-id">
           <img class="footer-selo" src="assets/selo-gpgov-fundo-escuro.webp" alt="GPGOV" width="160" height="160" loading="lazy" />
           <p class="footer-desc">
             Grupo de Pesquisa em Gestão, Políticas Públicas e Governança no Setor Público.
           </p>
         </div>
         <div class="footer-col">
-          <h4>Contato</h4>
-          <ul>
-            <li><a href="mailto:raphael.torrezan@unesp.br">raphael.torrezan@unesp.br</a></li>
-          </ul>
+          <h4>Onde estamos</h4>
           <address>
             Faculdade de Ciências e Letras · UNESP<br />
             Rodovia Araraquara-Jaú, km 1, Campos Ville<br />
             Araraquara · SP · CEP 14800-901
           </address>
+          <a class="footer-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Faculdade+de+Ci%C3%AAncias+e+Letras+UNESP+Araraquara" target="_blank" rel="noopener">Ver no mapa</a>
         </div>
         <div class="footer-col">
           <h4>Institucional</h4>
           <ul>
-            <li><a href="http://dgp.cnpq.br/dgp/espelhogrupo/833206" target="_blank" rel="noopener">Espelho do grupo no CNPq</a></li>
+            <li><a href="http://dgp.cnpq.br/dgp/espelhogrupo/833206" target="_blank" rel="noopener">Grupo certificado no CNPq</a></li>
             <li><a href="https://www.fclar.unesp.br/#!/departamentos/administracao-publica/apresentacao/" target="_blank" rel="noopener">Departamento de Administração Pública</a></li>
-            <li><a href="https://www.fclar.unesp.br/" target="_blank" rel="noopener">FCLAr, UNESP Araraquara</a></li>
-            <li><a href="https://www.unesp.br/" target="_blank" rel="noopener">UNESP</a></li>
           </ul>
         </div>
       </div>
+      <div class="footer-faixa">
       <div class="footer-logos">
         <a href="https://www.unesp.br/" target="_blank" rel="noopener" aria-label="UNESP, Universidade Estadual Paulista">
           <img src="assets/logo-unesp-fundo-escuro.svg" alt="Logotipo da UNESP" class="logo-unesp" width="164" height="53" />
@@ -748,8 +766,8 @@
         </a>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 GPGOV · UNESP</span>
-        <span>Grupo certificado no Diretório de Grupos de Pesquisa do CNPq</span>
+        <span>© 2026 GPGOV</span>
+      </div>
       </div>
     </div>
   </footer>
@@ -983,6 +1001,29 @@
       botoes.forEach(b => b.addEventListener('click', () => { tipo = b.dataset.tipo; aplicar(); }));
       mais.addEventListener('click', () => { aberto = true; aplicar(); });
       aplicar();
+    })();
+  </script>
+  <script>
+    // Contato: copiar o e-mail (para quem não usa programa de e-mail no computador)
+    (() => {
+      const botao = document.querySelector('.contato-copiar');
+      const email = document.querySelector('.contato-email');
+      if (!botao || !email) return;
+      let volta;
+      botao.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email.textContent.trim());
+          botao.textContent = 'Copiado!';
+        } catch (e) {
+          // Segundo modo de copiar; se também falhar, deixa o endereço selecionado
+          getSelection().selectAllChildren(email);
+          let copiou = false;
+          try { copiou = document.execCommand('copy'); } catch (_) {}
+          botao.textContent = copiou ? 'Copiado!' : 'Selecionado: use Ctrl+C';
+        }
+        clearTimeout(volta);
+        volta = setTimeout(() => { botao.textContent = 'Copiar e-mail'; }, 2500);
+      });
     })();
   </script>
 </body>
