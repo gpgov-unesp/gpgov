@@ -1212,15 +1212,22 @@ body {
 .contato-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
 .contato-copiar { font: 600 0.82rem var(--font-body); color: var(--gpgov-ink); background: transparent; border: 1px solid rgba(27, 67, 83, 0.35); border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: background .2s ease; }
 .contato-copiar:hover { background: #fff; }
-.contato-email { font-size: 0.94rem; color: var(--gpgov-ink); text-decoration: none; }
+.contato-email { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; color: var(--gpgov-ink); text-decoration: none; }
 .contato-email:hover { text-decoration: underline; }
 .contato-publicos { list-style: none; }
-.contato-publicos li { padding: 20px 0; border-top: 1px solid rgba(27, 67, 83, 0.18); }
-.contato-publicos li:last-child { border-bottom: 1px solid rgba(27, 67, 83, 0.18); }
+.contato-publicos { display: grid; gap: 14px; }
+.contato-publicos li { padding: 16px 24px 18px; background: #fff; border: 1px solid var(--gpgov-border); border-radius: 2px; box-shadow: var(--gpgov-shadow-sm); }
+/* uma cor da paleta para cada público */
+.contato-publicos li { border-top: 3px solid; }
+.contato-publicos li:nth-child(1) { border-top-color: var(--gpgov-accent-terracotta); }
+.contato-publicos li:nth-child(2) { border-top-color: var(--gpgov-secondary); }
+.contato-publicos li:nth-child(3) { border-top-color: var(--gpgov-primary); }
 .contato-publicos strong { display: block; font-family: var(--font-heading); font-size: 1.12rem; color: var(--gpgov-ink); }
 .contato-publicos span { color: var(--gpgov-ink-muted); font-size: 0.96rem; }
 @media (max-width: 860px) {
   .contato-faixa { padding: 52px 0; }
   .contato-grid { grid-template-columns: 1fr; gap: 36px; }
   .contato-faixa h2 { font-size: 1.8rem; }
+  .contato-email { font-size: 1.1rem; }
+  .contato-linha { gap: 8px 10px; }
 }
