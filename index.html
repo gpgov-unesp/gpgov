@@ -604,6 +604,7 @@
               </div>
               <h3>Inteligência Artificial e Políticas Públicas</h3>
               <p>Dois dias de atividades na FCLAr dedicadas ao uso da inteligência artificial na gestão e nas políticas públicas, abertas a estudantes, pesquisadores e gestores.</p>
+              <p>No primeiro dia, a Oficina de Modelos Heurísticos e Técnicas Descritivas para Políticas Públicas reuniu estudantes e pesquisadores. No segundo, cerca de 40 técnicos de prefeituras paulistas participaram da Oficina de Mapa de Processos e Resultados (MaPR) e mapearam programas reais de seus municípios.</p>
             </div>
             <dl class="ext-ficha">
               <div><dt>Organização</dt><dd>Profa. Dra. Marina Dantas, Prof. Dr. Raphael Torrezan e Prof. Dr. Victor Corrêa</dd></div>
@@ -732,9 +733,12 @@
       <div class="footer-grid">
         <div class="footer-id">
           <img class="footer-selo" src="assets/selo-gpgov-fundo-escuro.webp" alt="GPGOV" width="160" height="160" loading="lazy" />
-          <p class="footer-desc">
+          <div>
+            <p class="footer-desc">
             Grupo de Pesquisa em Gestão, Políticas Públicas e Governança no Setor Público.
           </p>
+            <a class="footer-insta" href="https://www.instagram.com/gpgov.fclar/" target="_blank" rel="noopener" aria-label="Instagram do GPGOV: @gpgov.fclar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><radialGradient id="insta-cor" cx="0.3" cy="1.05" r="1.15"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.12" stop-color="#FFDD55"/><stop offset="0.45" stop-color="#FF543E"/><stop offset="0.7" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#insta-cor)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="4.2"/><circle cx="12" cy="12" r="3.3"/></g><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>@gpgov.fclar</a>
+          </div>
         </div>
         <div class="footer-col">
           <h4>Onde estamos</h4>
@@ -766,6 +770,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 GPGOV</span>
+        <span>Atualizado em dezembro de 2026</span>
       </div>
       </div>
     </div>
@@ -1024,6 +1029,22 @@
         volta = setTimeout(() => { botao.textContent = 'Copiar e-mail'; }, 2500);
       });
     })();
+  </script>
+  <script>
+    /* Equipe no celular: botão que abre o texto de cada ficha */
+    document.querySelectorAll('.ficha').forEach(function (f) {
+      var bio = f.querySelector('.ficha-bio'); if (!bio) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ficha-abrir'; b.textContent = 'Ver perfil';
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () {
+        var aberta = f.classList.toggle('aberta');
+        b.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+        b.textContent = aberta ? 'Recolher' : 'Ver perfil';
+      });
+      f.classList.add('ficha-recolhe');
+      var temas = f.querySelector('.ficha-temas'); (temas || bio).after(b);
+    });
   </script>
 </body>
 </html>
