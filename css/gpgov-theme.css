@@ -1147,20 +1147,38 @@ body {
 .pub-mais[hidden] { display: none; }
 
 /* ===== NA IMPRENSA (recortes de jornal) ===== */
-.imprensa-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.imprensa-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .imprensa-lista > li { display: flex; }
 .imprensa-item { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 28px 24px; background: #fff; border-top: 4px solid var(--gpgov-ink); box-shadow: inset 0 3px 0 #fff, inset 0 4px 0 var(--gpgov-ink), 0 1px 0 rgba(26, 38, 52, 0.08), 0 8px 22px rgba(26, 38, 52, 0.06); border-radius: 2px; text-decoration: none; color: inherit; transition: box-shadow .2s ease, transform .2s ease; }
 .imprensa-item:hover { transform: translateY(-2px); box-shadow: inset 0 3px 0 #fff, inset 0 4px 0 var(--gpgov-ink), 0 14px 30px rgba(26, 38, 52, 0.12); }
-.imprensa-veiculo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 8px 0 10px; border-bottom: 1px solid rgba(26, 38, 52, 0.18); font-family: var(--font-accent); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gpgov-ink); }
+.imprensa-veiculo { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 6px 0 12px; border-bottom: 1px solid rgba(26, 38, 52, 0.18); font-family: var(--font-accent); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gpgov-ink); }
 .imprensa-data { font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: var(--gpgov-ink-muted); }
+.imprensa-data { white-space: nowrap; }
+.imprensa-data span + span::before { content: "· "; }
+/* Logos dos veículos, no lugar do nome escrito. O do Portal Morada tem letras brancas e precisa de fundo escuro */
+.imprensa-logo { display: flex; align-items: center; height: 48px; min-width: 0; }
+.imprensa-logo img { display: block; width: auto; max-width: 100%; }
+.logo-unesp img { height: 27px; }
+.logo-morada { background: var(--gpgov-ink); border-radius: 4px; padding: 0 12px; }
+.logo-morada img { height: 40px; }
+.logo-interior img { height: 36px; }
+.logo-ciap img { height: 48px; margin-left: -9px; }
 .imprensa-corpo { display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.imprensa-titulo { font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.3; font-weight: 700; color: var(--gpgov-ink); }
+.imprensa-titulo { font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.3; font-weight: 700; color: var(--gpgov-ink); }
 .imprensa-sobre { font-size: 0.94rem; line-height: 1.6; color: var(--gpgov-ink-muted); }
 .imprensa-link { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gpgov-accent-terracotta); }
 .imprensa-link::after { content: " →"; }
 @media (max-width: 700px) {
   .imprensa-lista { grid-template-columns: 1fr; }
   .imprensa-item { padding: 18px 20px 20px; }
+}
+@media (max-width: 500px) {
+  .imprensa-veiculo { gap: 10px; }
+  .imprensa-data { text-align: right; }
+  .imprensa-data span { display: block; }
+  .imprensa-data span + span::before { content: none; }
+  .logo-unesp img { height: 22px; }
+  .logo-interior img { height: auto; max-height: 36px; }
 }
 /* Com o item Imprensa o menu ficou mais longo: botões um pouco mais justos para o nome do grupo continuar no topo */
 @media (min-width: 1121px) {
