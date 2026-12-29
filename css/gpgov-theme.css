@@ -729,7 +729,7 @@ body {
   border-top: 1px solid rgba(27, 67, 83, 0.08);
   font-size: 0.86rem;
 }
-.ext-ficha dt { font-family: var(--font-accent); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gpgov-accent-concrete); padding-top: 2px; }
+.ext-ficha dt { font-family: var(--font-accent); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gpgov-ink-muted); padding-top: 2px; }
 .ext-ficha dd { color: var(--gpgov-ink); }
 @media (max-width: 560px) { .ext-ficha div { grid-template-columns: 1fr; gap: 2px; } }
 
@@ -977,7 +977,7 @@ body {
    GALERIA DO EVENTO
    ========================================================================== */
 .ext-galeria { grid-column: 1 / -1; border-top: 1px solid var(--gpgov-border); padding-top: 18px; }
-.ext-galeria-titulo { font-family: var(--font-accent); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gpgov-accent-concrete); margin-bottom: 10px; }
+.ext-galeria-titulo { font-family: var(--font-accent); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gpgov-ink-muted); margin-bottom: 10px; }
 .galeria-lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .galeria-item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 3 / 2; }
 .galeria-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, filter 0.35s ease; }

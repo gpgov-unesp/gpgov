@@ -9,23 +9,23 @@
   <meta name="description" content="GPGOV: Grupo de Pesquisa em Gestão, Políticas Públicas e Governança no Setor Público, da UNESP, Faculdade de Ciências e Letras de Araraquara. Grupo certificado no Diretório de Grupos de Pesquisa do CNPq." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon-gpgov.svg" />
   <meta name="theme-color" content="#FBFBFA" />
-  <!-- Endereço oficial do site: se o domínio mudar, troque "https://gpgov.com.br/" aqui e nas linhas abaixo -->
-  <link rel="canonical" href="https://gpgov.com.br/" />
+  <!-- Endereço oficial do site: se o domínio mudar, troque "https://gpgov-unesp.github.io/gpgov/" aqui e nas linhas abaixo -->
+  <link rel="canonical" href="https://gpgov-unesp.github.io/gpgov/" />
   <!-- Cartão que aparece ao compartilhar o link (WhatsApp, LinkedIn, e-mail, redes) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="GPGOV · UNESP" />
-  <meta property="og:url" content="https://gpgov.com.br/" />
+  <meta property="og:url" content="https://gpgov-unesp.github.io/gpgov/" />
   <meta property="og:title" content="GPGOV · Pesquisa e extensão a serviço da gestão pública" />
   <meta property="og:description" content="Grupo de pesquisa da UNESP dedicado a compreender como o Estado planeja, financia e implementa políticas públicas, e a levar esse conhecimento a gestores e organizações da sociedade civil." />
-  <meta property="og:image" content="https://gpgov.com.br/assets/compartilhar-gpgov.jpg" />
+  <meta property="og:image" content="https://gpgov-unesp.github.io/gpgov/assets/compartilhar-gpgov.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="GPGOV: Pesquisa e extensão a serviço da gestão pública. Croqui do prédio da FCLAr/UNESP." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="GPGOV · Pesquisa e extensão a serviço da gestão pública" />
   <meta name="twitter:description" content="Grupo de pesquisa da UNESP dedicado a compreender como o Estado planeja, financia e implementa políticas públicas, e a levar esse conhecimento a gestores e organizações da sociedade civil." />
-  <meta name="twitter:image" content="https://gpgov.com.br/assets/compartilhar-gpgov.jpg" />
+  <meta name="twitter:image" content="https://gpgov-unesp.github.io/gpgov/assets/compartilhar-gpgov.jpg" />
   <!-- Descrição do grupo para o Google (quem somos, instituição, coordenadores e perfis) -->
   <script type="application/ld+json">
 {
@@ -33,9 +33,9 @@
   "@type": "ResearchOrganization",
   "name": "GPGOV — Grupo de Pesquisa em Gestão, Políticas Públicas e Governança no Setor Público",
   "alternateName": "GPGOV",
-  "url": "https://gpgov.com.br/",
-  "logo": "https://gpgov.com.br/assets/logo-gpgov-oficial.png",
-  "image": "https://gpgov.com.br/assets/compartilhar-gpgov.jpg",
+  "url": "https://gpgov-unesp.github.io/gpgov/",
+  "logo": "https://gpgov-unesp.github.io/gpgov/assets/logo-gpgov-oficial.png",
+  "image": "https://gpgov-unesp.github.io/gpgov/assets/compartilhar-gpgov.jpg",
   "description": "Grupo de pesquisa da UNESP dedicado a compreender como o Estado planeja, financia e implementa políticas públicas, e a levar esse conhecimento a gestores e organizações da sociedade civil.",
   "foundingDate": "2026",
   "email": "mailto:raphael.torrezan@unesp.br",
@@ -240,7 +240,7 @@
         <div class="section-header">
           <span class="eyebrow">Equipe</span>
           <h2>Pesquisadores e estudantes</h2>
-          <p>O grupo reúne docentes doutores e estudantes de graduação da UNESP.</p>
+          <p>O grupo reúne pesquisadores doutores e estudantes de graduação da UNESP.</p>
         </div>
 
         <h3 class="sub-title">Coordenação</h3>
@@ -795,10 +795,12 @@
     botao.addEventListener('click', () => {
       const aberto = menu.classList.toggle('open');
       botao.setAttribute('aria-expanded', aberto);
+      botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
     });
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       menu.classList.remove('open');
       botao.setAttribute('aria-expanded', false);
+      botao.setAttribute('aria-label', 'Abrir menu');
     }));
 
     // Realça no menu a seção que está na tela
